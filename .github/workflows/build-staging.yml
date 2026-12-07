@@ -1,0 +1,30 @@
+name: Build staging connector
+on:
+  push:
+    branches: [mcp-staging-connector]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+      - name: Lint source
+        run: php -l sami-wp-controller-mcp-staging/sami-wp-controller-mcp-staging.php
+      - name: Install and audit dependencies
+        working-directory: sami-wp-controller-mcp-staging
+        run: |
+          composer install --no-dev --prefer-dist --no-interaction --no-plugins --no-scripts
+          composer audit --no-dev --no-interaction
+      - name: Package correct plugin directory
+        run: zip -q -r sami-wp-controller-mcp-staging.zip sami-wp-controller-mcp-staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sami-wp-controller-mcp-staging
+          path: sami-wp-controller-mcp-staging.zip
+          if-no-files-found: error

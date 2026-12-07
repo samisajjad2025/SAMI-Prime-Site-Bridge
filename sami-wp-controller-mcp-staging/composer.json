@@ -1,0 +1,13 @@
+{
+  "name": "sami-prime/controller-mcp-staging",
+  "description": "Staging-only OAuth adapter for SAMI WP Controller",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=7.4",
+    "wp-media/mcp-oauth": "2.0.0"
+  },
+  "config": {
+    "allow-plugins": false
+  }
+}

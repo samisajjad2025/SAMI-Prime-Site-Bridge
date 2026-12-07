@@ -1,36 +1,11 @@
-# SAMI Prime Site Bridge — WordPress / Elementor (prototype)
+# SAMI WP Controller MCP — staging prototype only
 
-Secure, human-approval-gated WordPress content change proposals for **SAMI PRIME RESEARCH** (Hostinger-hosted WordPress + Elementor).
+This is a new isolated build branch. It is NOT a production-ready plugin or a working live connector. No deployment, content changes, credentials or automatic publishing. Do not upload the repository source archive to WordPress.
 
-> **Safety:** This repository is source code only. It does not deploy to, update, or connect ChatGPT to the live website. Staging, full site/database backups, installation, connector authentication, and explicit approval are all separate steps.
+Prerequisites: a backup-tested staging clone explicitly marked WP_ENVIRONMENT_TYPE=staging (or local/development), SAMI WP Controller 1.0.0, official WordPress MCP Adapter 0.7+, PHP 7.4+ (or the higher requirement of the installed adapter), Composer-built vendor folder.
 
-## Scope
+The companion boots WP Media MCP OAuth v2.0.0, uses the existing controller's approved proposal API, and exposes four restricted abilities. It hides other registered abilities from MCP on the explicitly enabled staging clone; this is a deliberate isolation measure. Do not use an administrator for OAuth. Use the SAMI WP Controller Agent role. Keep production disabled. If the ChatGPT connection uses a callback-specific Client ID Metadata Document, configure the exact public client metadata URL using SAMI_MCP_CHATGPT_CLIENT_ID on staging. Never put any password or token into GitHub or chat.
 
-- Authenticated read access to published page metadata and supported Elementor Heading/Text Editor widget previews and hashes.
-- Authenticated submission of proposed text/HTML updates, not direct remote publishing.
-- Final human review in **WordPress Admin → Tools → SAMI Site Bridge**; only approval applies the change.
-- Original Elementor page JSON snapshot saved before approved change, conditional rollback, and audit events.
-- No remote file writing, plugin/theme manipulation, server shell, SQL, user management, or unrestricted website control.
-- Disabled by default; use a dedicated least-privileged WordPress account and revocable Application Password.
+Build artifact: Actions > Build staging connector > successful run > sami-wp-controller-mcp-staging. Extract outer Actions artifact ZIP and install only the inner plugin ZIP on staging after reviewing it and verifying dependency audit. Official MCP Adapter must be separately installed. Enable existing controller and companion in Tools > SAMI MCP Staging. Confirm no unrelated abilities are discoverable; if any are, disconnect and disable the companion. Verify OAuth discovery endpoints externally, unauthorized requests, administrator refusal, agent scope, health, inspection, test page proposal, explicit admin approval, unchanged unrelated content and rollback. Existing controller accepts only published public pages, so manually publish a dummy page on the non-public staging clone; no live test page.
 
-## Files
-
-- `sami-prime-site-bridge/sami-prime-site-bridge.php`: plugin entry point.
-- `sami-prime-site-bridge/readme.txt`: WordPress plugin readme.
-- `docs/CONNECTOR.md`: authenticated REST usage.
-- `docs/openapi.yaml`: proposed secure connector endpoints.
-- `docs/SECURITY.md`: controls and limitations.
-- `tests/widget-tests.php`: basic logic smoke tests (not a live WordPress integration test).
-- `.github/workflows/release.yml`: build a release ZIP *only* when a version tag is pushed.
-
-## Deployment rules
-
-1. Review all source changes and run PHP/test checks.
-2. Back up WordPress **files and database**; test a restore path.
-3. Install and test on **staging** with the current WordPress and Elementor versions; verify HTML table styling and rollback.
-4. Publish a reviewed GitHub release only after tests pass. The plugin can detect newer public GitHub releases; **do not enable auto-update on production before staging validation**.
-5. Install the plugin ZIP through WordPress's plugin uploader — **never use Hostinger's site-root Git deployment** for this repository: it could overwrite WordPress files.
-6. Connect a separate secure, approved API integration using a WordPress Application Password held in a secrets manager, never in code, chat, or GitHub.
-7. Keep SEBI disclosure updates subject to manual verification and administrator approval.
-
-**Status:** Prototype only. No live-site installation has been performed by this repository setup.
+Expected server URL on staging: https://STAGING-HOST/wp-json/mcp/mcp-oauth-server. Use OAuth/CIMD if offered. Actual endpoint, host routing, package installation, OAuth compatibility and security are NOT tested yet. Dependency audit failure blocks packaging. No paid subscription is requested; hosting entitlements and ChatGPT write access still need verification.
